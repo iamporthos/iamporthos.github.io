@@ -389,7 +389,7 @@ function openInfo(i){
   document.getElementById("infoBlurb").textContent = p.blurb;
   document.getElementById("infoDetails").innerHTML =
     Object.entries(p.details).map(([k,v])=>`<dt>${k}</dt><dd style="margin:0">${v}</dd>`).join("");
-  document.getElementById("infoMore").href = "#" + p.id;
+  document.getElementById("infoMore").style.display = "none";
   document.getElementById("infoShots").innerHTML = (p.shots||[]).map(src=>`<img class="${src.includes('logo')?'logo':''}" src="${src}" alt="${p.title}" loading="lazy">`).join("");
   if (p.video) document.getElementById("infoShots").insertAdjacentHTML("afterbegin", `<video controls playsinline preload="none" src="${p.video}" style="grid-column:1 / -1; width:100%; background:#000;"></video>`);
   info.classList.add("open");
