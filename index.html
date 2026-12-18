@@ -332,8 +332,7 @@ function nowIndex(){ return Math.round((total/2 - tgt.x)/GAP); }
 // --- Drag: left = zoom in, right = zoom out, vertical = look up/down ---
 let drag = null;
 stage.addEventListener("pointerdown", e=>{
-  if (info.classList.contains("open")) return;
-  drag = { x:e.clientX, y:e.clientY, z:tgt.z, ty:tgt.y, moved:false, target:e.target };
+  drag ={ x:e.clientX, y:e.clientY, z:tgt.z, ty:tgt.y, moved:false, target:e.target };
   stage.classList.add("dragging");
   stage.setPointerCapture(e.pointerId);
 });
